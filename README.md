@@ -15,7 +15,7 @@
 - 支持自定义输出位置：父目录/子文件夹 或 任意自定义路径
 - 两种合并模式：流复制（默认，更快）/ 重新编码（兼容性最好）
 - 可选合并成功后自动删除原子文件夹
-- 内置 ffmpeg（PyInstaller 打包后解压即用，无需额外安装）
+- 内置 ffmpeg（PyInstaller 单文件打包，双击即用，无需额外安装）
 - 实时日志 + 进度条 + 多任务子线程
 
 ## 界面预览
@@ -55,9 +55,9 @@ winget install Gyan.FFmpeg
 python ts_merge_gui.py
 ```
 
-### 方式二：使用便携版（推荐）
+### 方式二：使用单文件版（推荐）
 
-从 [Releases](https://github.com/dpkg-s/ts-merge-tool/releases) 下载最新的 zip，解压后双击 `TS合并MP4.exe` 即可。**无需安装 Python 或 ffmpeg**。
+从 [Releases](https://github.com/dpkg-s/ts-merge-tool/releases) 下载最新的 zip，解压后双击 `TS合并MP4.exe` 即可。**无需安装 Python 或 ffmpeg**（ffmpeg 已内置到 exe 中）。
 
 ## 使用说明
 
@@ -73,14 +73,14 @@ python ts_merge_gui.py
 # 安装 PyInstaller
 pip install pyinstaller
 
-# 打包（单目录模式，ffmpeg 自动打入 _internal/ffmpeg_bin/）
+# 打包（单文件模式，ffmpeg 自动打入 exe）
 pyinstaller --clean --noconfirm build.spec
 
-# 打成 zip
+# 打成 zip（单文件版）
 python make_zip.py
 ```
 
-产物在 `release/TS合并MP4_便携版_*.zip`。
+产物在 `release/TS合并MP4_单文件版_*.zip`。
 
 ## 项目结构
 
@@ -105,7 +105,7 @@ ts-merge-tool/
 ## 常见问题
 
 **Q: 启动提示「未检测到 ffmpeg」？**  
-A: 用 `winget install Gyan.FFmpeg` 安装，或自行下载并将 `bin` 目录加入 `PATH`。便携版无需此操作。
+A: 用 `winget install Gyan.FFmpeg` 安装，或自行下载并将 `bin` 目录加入 `PATH`。单文件版无需此操作。
 
 **Q: mp4 流复制失败怎么办？**  
 A: 勾选「重新编码」选项，强制用 libx264 + aac 重编码，兼容性最好但较慢。
